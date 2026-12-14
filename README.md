@@ -1,21 +1,40 @@
-<<<<<<< HEAD
-# React + Vite
+# SplitEasy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+One project, upgraded each week (Week 1 frontend + Week 2 backend).
 
-Currently, two official plugins are available:
+Shared expense splitter. React (Vite) client + Express/MongoDB API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+client/   React app
+server/   Express API + Mongoose models
+```
 
-## React Compiler
+## Run the server
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Create a free cluster on MongoDB Atlas. Add a database user and allow your IP under Network Access.
+2. `cd server`
+3. `cp .env.example .env` and put your real `MONGO_URI` in `.env`
+4. `npm install`
+5. `npm run dev` (should print "Connected to MongoDB")
 
-## Expanding the Oxlint configuration
+## Run the client
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
-# splitease-sanketmore
-Universal Expense Sharing Application
->>>>>>> 11b1eb5ac007d626f2dcadfcd146159a06428039
+1. `cd client`
+2. `cp .env.example .env` (points to http://localhost:5000). For deployment, set `VITE_API_URL` to your deployed API URL.
+3. `npm install`
+4. `npm run dev`
+
+## API
+
+| Method | Path | Description | Success |
+|---|---|---|---|
+| GET | /api/people | List people | 200 |
+| POST | /api/people | Add person `{ name }`, rejects duplicates | 201 |
+| DELETE | /api/people/:id | Remove person and their expenses | 200 |
+| GET | /api/expenses | List expenses, newest first | 200 |
+| POST | /api/expenses | Add `{ description, amount, paidBy, sharedBy? }` | 201 |
+| PUT | /api/expenses/:id | Edit an expense | 200 |
+| DELETE | /api/expenses/:id | Delete an expense | 200 |
+
+Bad input returns 400 with `{ "error": "..." }`. Unknown ids return 404.
+`sharedBy` is optional; empty means shared by everyone.
