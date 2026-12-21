@@ -240,3 +240,75 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Week 3 additions */
+input[type='email'],
+input[type='password'] {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button.secondary {
+  background: #fff;
+  color: #3b5bdb;
+  border: 1px solid #cfd3e0;
+}
+
+button.secondary:hover {
+  background: #f1f3ff;
+}
+
+button.wide {
+  width: 100%;
+  margin-top: 10px;
+}
+
+button.link.plain {
+  color: #3b5bdb;
+  margin-left: 0;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.group-head h2 {
+  margin: 0;
+}
+
+.member-row {
+  margin-top: 10px;
+}
+
+.auth {
+  max-width: 420px;
+  padding-top: 48px;
+}
+
+.switch {
+  margin: 14px 0 0;
+}
